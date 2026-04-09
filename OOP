@@ -1,0 +1,87 @@
+# base class
+class User:
+    def __init__(self, name, id):
+        self.name = name
+        self.id = id
+
+    def display_info(self):
+        print("Name:", self.name, "| ID:", self.id)
+
+
+# doctor
+class Doctor(User):
+
+    def diagnose(self, patient):
+        # doctor checks patient
+        print("Dr.", self.name, "is diagnosing", patient.name)
+
+    def prescribe(self, patient, medicine):
+        # give medicine
+        print("Dr.", self.name, "gave", medicine, "to", patient.name)
+
+
+# nurse
+class Nurse(User):
+
+    def check_vitals(self, patient):
+        # basic check
+        print("Nurse", self.name, "is checking", patient.name)
+
+    def update_status(self, patient, status):
+        # update condition
+        print("Nurse", self.name, "updated", patient.name, "to", status)
+
+
+# receptionist
+class Receptionist(User):
+
+    def register_patient(self, patient):
+        # add patient
+        print(patient.name, "registered by", self.name)
+
+    def book_appointment(self, patient, doctor):
+        # book with doctor
+        print("Booked for", patient.name, "with Dr.", doctor.name)
+
+
+# patient
+class Patient(User):
+
+    def view_info(self):
+        # show own info
+        print("Patient:", self.name, "| ID:", self.id)
+
+
+# admin
+class Admin(User):
+
+    def manage_system(self):
+        # control system
+        print("Admin", self.name, "is managing system")
+
+    def view_all_users(self, users):
+        for u in users:
+            u.display_info()
+
+
+# -------- test --------
+
+doc = Doctor("Ahmed", 1)
+nurse = Nurse("Sara", 2)
+rec = Receptionist("Mona", 3)
+pat = Patient("Ali", 4)
+admin = Admin("Boss", 0)
+
+doc.diagnose(pat)
+doc.prescribe(pat, "Panadol")
+
+nurse.check_vitals(pat)
+nurse.update_status(pat, "Stable")
+
+rec.register_patient(pat)
+rec.book_appointment(pat, doc)
+
+pat.view_info()
+
+admin.manage_system()
+admin.view_all_users([doc, nurse, rec, pat])
